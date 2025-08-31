@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>All Orders</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h2 { margin-bottom: 20px; }
+    #ordersContainer {
+      max-height: 500px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+    .order { border: 2px solid #ccc; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
+    .waiting { border-color: gold; background: #fff8dc; }
+    .ready { border-color: dodgerblue; background: #e6f0ff; }
+    .delivered { border-color: green; background: #eaffea; }
+    .controls { margin-top: 10px; }
+    button { margin-right: 10px; padding: 5px 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>All Orders</h2>
+  <div id="ordersContainer"></div>
+
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('ordersContainer');
+
+      if (!window.PancakeOrders) {
+        container.textContent = "⚠️ PancakeOrders object not found!";
+        return;
+      }
+
+      function renderOrders() {
+        const orders = PancakeOrders.getAllOrders();
+        container.innerHTML = '';
+
+        if (orders.length === 0) {
+          container.innerHTML = '<p>No orders yet.</p>';
+          return;
+        }
+
+        orders.forEach(order => {
+          const div = document.createElement('div');
+          div.classList.add('order', order.status);
+
+          div.innerHTML = `
+            <strong>Nimi:</strong> ${order.customerName}<br>
+            <strong>Pannukakku:</strong> ${order.selectedPancake}<br>
+            <strong>Täytteet:</strong> ${order.toppings.join(', ') || 'Ei'}<br>
+            <strong>Lisukkeet:</strong> ${order.extras.join(', ') || 'Ei'}<br>
+            <strong>Toimitus:</strong> ${order.deliveryMethod}<br>
+            <strong>Kokonaishinta:</strong> ${order.totalPrice}<br>
+            <strong>Status:</strong> ${order.status}<br>
+            <div class="controls">
+              <button onclick="updateStatus(${order.id}, 'waiting')">Waiting</button>
+              <button onclick="updateStatus(${order.id}, 'ready')">Ready</button>
+              <button onclick="updateStatus(${order.id}, 'delivered')">Delivered</button>
+              <button onclick="deleteOrder(${order.id})">Delete</button>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      window.updateStatus = (id, status) => {
+        PancakeOrders.updateOrderStatus(id, status);
+        renderOrders();
+      };
+
+      window.deleteOrder = (id) => {
+        PancakeOrders.deleteOrder(id);
+        renderOrders();
+      };
+
+      renderOrders();
+    });
+  </script>
+</body>
+</html>
