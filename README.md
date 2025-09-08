@@ -32,5 +32,10 @@ No installation needed — just a modern web browser.
 Contributions are welcome!  
 Feel free to open an issue or submit a pull request if you have improvements or find a bug.  
 
+👤 Author
+
+SHOGHLIREZA
+🔗 GitHub Profile
+
 ## License
 This project is available under the MIT License.  
