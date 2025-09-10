@@ -1,4 +1,4 @@
-# SummerTask
+# Pannukakku
 
 A simple front-end project for displaying orders with a responsive design.
 **Live Demo:** [View Deployed Project](https://shoghlireza.github.io/SummerTask/)
